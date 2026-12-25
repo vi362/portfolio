@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --radius-panel: 1rem;
+  --ease-enter: cubic-bezier(.2,.7,.25,1);
+  --animate-arrive: arrive .55s var(--ease-enter) both;
+  --animate-float: portrait-float 7s ease-in-out infinite;
+  @keyframes arrive { from { transform: translateY(12px); } to { transform: translateY(0); } }
+  @keyframes portrait-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+}
+@theme inline {
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-ink: var(--accent-ink);
+  --color-success: var(--success);
+}
+@layer base {
+  :root { color-scheme: dark; --page:#0b101a; --panel:#101827; --raised:#172336; --line:#26344a; --ink:#f1f5fd; --muted:#a8b6cb; --accent:#76aaff; --accent-fill:#528bff; --accent-ink:#071222; --success:#70dfad; }
+  :root[data-theme="light"] { color-scheme: light; --page:#f6f8fc; --panel:#fff; --raised:#e9eff9; --line:#cbd6e6; --ink:#111d30; --muted:#475772; --accent:#2458ac; --accent-fill:#2458ac; --accent-ink:#fff; --success:#14724f; }
+  html { scroll-behavior:smooth; scroll-padding-top: 6rem; }
+  body { margin:0; background:var(--page); color:var(--ink); transition:background-color .22s,color .22s; }
+  button:not(:disabled), summary { cursor:pointer; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+  ::selection { background:var(--accent-fill); color:var(--accent-ink); }
+  @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
+}

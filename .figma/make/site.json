@@ -1,0 +1,10 @@
+{
+  "description": "Explore Java backend developer Vinay Kumar’s portfolio, projects, and interactive showcase of backend reliability, security, and observability practices.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
